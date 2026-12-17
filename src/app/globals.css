@@ -1,26 +1,373 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0c;
+  --foreground: #f5f2ee;
+  --crimson: #c41e2a;
+  --crimson-bright: #e12635;
+  --crimson-deep: #7f111a;
+  --stone-light: #e9e6e1;
+  --charcoal: #141417;
+  --washi: #F6F2EB;
+  --washi-deep: #EDE7DC;
+  --ink: #1A1918;
+  --ink-muted: #5A5650;
+  --vermilion: #A61C24;
+  --brass: #B08D57;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-crimson: var(--crimson);
+  --color-crimson-bright: var(--crimson-bright);
+  --color-crimson-deep: var(--crimson-deep);
+  --font-sans: var(--font-be-vietnam-pro), sans-serif;
+  --font-serif: var(--font-cormorant), var(--font-noto-serif-jp), Georgia, serif;
+  --font-jp: var(--font-noto-serif-jp), serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0a0a0c;
+  color: #f5f2ee;
+  font-family: var(--font-be-vietnam-pro), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Editorial serif heading helper */
+.font-editorial {
+  font-family: var(--font-cormorant), var(--font-noto-serif-jp), Georgia, serif;
+}
+
+.font-jp {
+  font-family: var(--font-noto-serif-jp), serif;
+}
+
+/* Textured section backgrounds */
+.tex-black-marble {
+  background-image:
+    linear-gradient(180deg, rgba(8, 8, 10, 0.72) 0%, rgba(10, 10, 13, 0.78) 100%),
+    url("/images/backgrounds/bg-black-marble.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.tex-dark-slate {
+  background-image:
+    linear-gradient(180deg, rgba(10, 10, 12, 0.74) 0%, rgba(16, 12, 14, 0.80) 100%),
+    url("/images/backgrounds/bg-dark-slate.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.tex-dark-wood {
+  background-image:
+    linear-gradient(180deg, rgba(10, 9, 10, 0.78) 0%, rgba(15, 10, 11, 0.86) 100%),
+    url("/images/backgrounds/bg-dark-wood.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.tex-grey-stone {
+  background-image:
+    linear-gradient(180deg, rgba(24, 24, 27, 0.72) 0%, rgba(18, 18, 21, 0.78) 100%),
+    url("/images/backgrounds/bg-grey-stone.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.tex-light-stone {
+  background-image:
+    linear-gradient(180deg, rgba(242, 239, 235, 0.82) 0%, rgba(232, 228, 222, 0.86) 100%),
+    url("/images/backgrounds/bg-light-stone.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Wabi-Sabi surfaces for the 5-Venue Showcase & Flipbook Menu */
+.surface-washi {
+  background-color: #F6F2EB;
+  background-image: radial-gradient(rgba(176, 141, 87, 0.045) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.surface-washi-deep {
+  background-color: #EDE7DC;
+}
+
+.surface-sumi {
+  background-color: #111113;
+}
+
+.surface-sumi-soft {
+  background-color: #1A1A1D;
+}
+
+/* Crimson accent divider */
+.crimson-rule {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #c41e2a 30%, #e12635 50%, #c41e2a 70%, transparent);
+}
+
+.vermilion-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #A61C24 25%, #B08D57 50%, #A61C24 75%, transparent);
+}
+
+/* Subtle glass card over light stone */
+.glass-light-card {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Subtle glass card over dark stone */
+.glass-dark-card {
+  background: rgba(12, 12, 15, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* 3D Realistic Physical Page-Turn Flipbook */
+.flipbook-stage {
+  perspective: 2800px;
+  perspective-origin: 50% 48%;
+}
+
+.flipbook-book {
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.flipbook-leaf {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.flipbook-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flipbook-face-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(180deg);
+}
+
+/* Forward turn: right page peels 0deg -> -180deg around the center spine */
+@keyframes leafTurnNext {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(-180deg);
+  }
+}
+
+/* Backward turn: left page peels 0deg -> +180deg around the center spine */
+@keyframes leafTurnPrev {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(180deg);
+  }
+}
+
+/* Dynamic shadow cast onto the revealed underlying page during turn */
+@keyframes underShadowFade {
+  0% {
+    opacity: 0.65;
+  }
+  45% {
+    opacity: 0.32;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Specular light sheen gliding across the turning paper sheet */
+@keyframes leafSheen {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.24;
+  }
+  65% {
+    opacity: 0.16;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-leaf-next {
+  transform-origin: left center;
+  animation: leafTurnNext 720ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+.animate-leaf-prev {
+  transform-origin: right center;
+  animation: leafTurnPrev 720ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+.animate-under-shadow {
+  animation: underShadowFade 720ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+.animate-leaf-sheen {
+  animation: leafSheen 720ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0d10;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a181c;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c41e2a;
+}
+
+/* ==========================================================================
+   Japanese Membership Aesthetic — Seigaiha, Hanko Seal, Gold Shimmer & Motion
+   ========================================================================== */
+.jp-seigaiha-dark {
+  background-color: #111113;
+  background-image:
+    radial-gradient(circle at 100% 150%, #111113 24%, rgba(176, 141, 87, 0.11) 25%, rgba(176, 141, 87, 0.11) 28%, #111113 29%, #111113 36%, rgba(176, 141, 87, 0.08) 36%, rgba(176, 141, 87, 0.08) 40%, transparent 40%, transparent),
+    radial-gradient(circle at 0 150%, #111113 24%, rgba(176, 141, 87, 0.11) 25%, rgba(176, 141, 87, 0.11) 28%, #111113 29%, #111113 36%, rgba(176, 141, 87, 0.08) 36%, rgba(176, 141, 87, 0.08) 40%, transparent 40%, transparent),
+    radial-gradient(circle at 50% 100%, rgba(176, 141, 87, 0.07) 10%, #111113 11%, #111113 23%, rgba(176, 141, 87, 0.11) 24%, rgba(176, 141, 87, 0.11) 30%, #111113 31%, #111113 43%, rgba(176, 141, 87, 0.08) 44%, rgba(176, 141, 87, 0.08) 50%, #111113 51%, #111113 63%, rgba(176, 141, 87, 0.07) 64%, rgba(176, 141, 87, 0.07) 71%, transparent 71%, transparent);
+  background-size: 56px 28px;
+}
+
+.jp-seigaiha-light {
+  background-color: #f6f2eb;
+  background-image:
+    radial-gradient(circle at 100% 150%, #f6f2eb 24%, rgba(176, 141, 87, 0.12) 25%, rgba(176, 141, 87, 0.12) 28%, #f6f2eb 29%, #f6f2eb 36%, rgba(176, 141, 87, 0.08) 36%, rgba(176, 141, 87, 0.08) 40%, transparent 40%, transparent),
+    radial-gradient(circle at 0 150%, #f6f2eb 24%, rgba(176, 141, 87, 0.12) 25%, rgba(176, 141, 87, 0.12) 28%, #f6f2eb 29%, #f6f2eb 36%, rgba(176, 141, 87, 0.08) 36%, rgba(176, 141, 87, 0.08) 40%, transparent 40%, transparent),
+    radial-gradient(circle at 50% 100%, rgba(176, 141, 87, 0.07) 10%, #f6f2eb 11%, #f6f2eb 23%, rgba(176, 141, 87, 0.12) 24%, rgba(176, 141, 87, 0.12) 30%, #f6f2eb 31%, #f6f2eb 43%, rgba(176, 141, 87, 0.08) 44%, rgba(176, 141, 87, 0.08) 50%, #f6f2eb 51%, #f6f2eb 63%, rgba(176, 141, 87, 0.07) 64%, rgba(176, 141, 87, 0.07) 71%, transparent 71%, transparent);
+  background-size: 56px 28px;
+}
+
+@keyframes jpFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes jpGoldShimmer {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+@keyframes jpFloatPetal {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(8deg);
+  }
+}
+
+.animate-jp-fade-up {
+  animation: jpFadeUp 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-jp-shimmer {
+  animation: jpGoldShimmer 4.5s ease-in-out infinite;
+}
+
+.animate-jp-petal {
+  animation: jpFloatPetal 6s ease-in-out infinite;
+}
+
+.jp-hanko {
+  border: 2px solid #b91c1c;
+  color: #b91c1c;
+  box-shadow: inset 0 0 0 1px rgba(185, 28, 28, 0.35);
+}
+
+@keyframes jpSakuraDrift {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) translateX(0px) rotate(0deg) scale(0.8);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(115px) translateX(28px) rotate(220deg) scale(1);
+  }
+}
+
+@keyframes jpThankYouPop {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes jpBeaconPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.animate-jp-sakura {
+  animation: jpSakuraDrift 3.6s ease-in-out infinite;
+}
+
+.animate-jp-thankyou {
+  animation: jpThankYouPop 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-jp-beacon {
+  animation: jpBeaconPulse 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
