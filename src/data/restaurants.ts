@@ -49,9 +49,9 @@ export const RESTAURANTS: Restaurant[] = [
   {
     slug: "miya-1-nguyen-trai",
     id: "miya-1-nguyen-trai",
-    name: "Miya 1 — Nguyễn Trãi",
-    kanji: "宮寿司 1号店",
-    shortName: "MIYA 1",
+    name: "Miya Nguyễn Trãi",
+    kanji: "宮寿司 グエンチャイ",
+    shortName: "MIYA NGUYỄN TRÃI",
     brandGroup: "miya",
     district: "district-1",
     districtLabel: { vi: "Quận 1", en: "District 1", jp: "ホーチミン1区" },
@@ -68,12 +68,12 @@ export const RESTAURANTS: Restaurant[] = [
     summary: {
       vi: "Cơ sở đầu tiên của Miya Sushi & BBQ tại 150/43A Nguyễn Trãi, Quận 1 — điểm hẹn quen thuộc suốt nhiều năm với thực đơn phong phú từ Sashimi tươi, Maki cuốn giòn, Ramen đến BBQ nướng xèo xèo.",
       en: "The flagship Miya Sushi & BBQ branch at 150/43A Nguyen Trai, District 1 — loved by locals and expats alike for fresh sashimi platters, signature rolls, ramen, and sizzling Japanese BBQ.",
-      jp: "グエンチャイ通りに構える1号店『Miya 1』。新鮮な刺身盛り、創作ロール、ラーメン、本格BBQまで幅広いメニューを温かな空間でお楽しみいただけます。",
+      jp: "グエンチャイ通りに構える『Miya Nguyễn Trãi』。新鮮な刺身盛り、創作ロール、ラーメン、本格BBQまで幅広いメニューを温かな空間でお楽しみいただけます。",
     },
     story: {
-      vi: "Miya 1 (Nguyễn Trãi) là nơi khởi nguồn tình yêu của hàng ngàn thực khách Sài Gòn dành cho thương hiệu Miya Sushi & BBQ. Giữa nhịp sống sôi động của Quận 1, Miya 1 mang lại cảm giác gần gũi với cửa gỗ trượt kiểu Nhật, quầy sushi rực rỡ sắc màu và mức giá hợp lý cho mọi buổi tụ họp bạn bè, gia đình.",
-      en: "Miya 1 on Nguyen Trai is where thousands of Saigon diners first fell in love with Miya Sushi & BBQ. Tucked just off the vibrant heart of District 1, it welcomes friends, families, and office teams with sliding Japanese wooden doors, generous sashimi bowls, and approachable luxury.",
-      jp: "長年サイゴンのお客様に愛され続けてきたMiyaの原点『Miya 1』。1区の賑わいから一歩入ると、和の引き戸と温かな照明が迎える居心地の良い空間が広がります。ご家族やご友人との団らんに最適です。",
+      vi: "Miya Nguyễn Trãi là nơi khởi nguồn tình yêu của hàng ngàn thực khách Sài Gòn dành cho thương hiệu Miya Sushi & BBQ. Giữa nhịp sống sôi động của Quận 1, Miya Nguyễn Trãi mang lại cảm giác gần gũi với cửa gỗ trượt kiểu Nhật, quầy sushi rực rỡ sắc màu và mức giá hợp lý cho mọi buổi tụ họp bạn bè, gia đình.",
+      en: "Miya Nguyễn Trãi is where thousands of Saigon diners first fell in love with Miya Sushi & BBQ. Tucked just off the vibrant heart of District 1, it welcomes friends, families, and office teams with sliding Japanese wooden doors, generous sashimi bowls, and approachable luxury.",
+      jp: "長年サイゴンのお客様に愛され続けてきたMiyaの原点『Miya Nguyễn Trãi』。1区の賑わいから一歩入ると、和の引き戸と温かな照明が迎える居心地の良い空間が広がります。ご家族やご友人との団らんに最適です。",
     },
     address: "150/43A Nguyễn Trãi, Phường Bến Thành, Quận 1, TP.HCM",
     phone: "(028) 3925 9908",
@@ -129,7 +129,7 @@ export const RESTAURANTS: Restaurant[] = [
       { vi: "Giờ Vàng Thứ 4: Ưu đãi 25% sau 20:00", en: "Wednesday Golden Hour: 25% off after 20:00", jp: "毎週水曜20時以降 ゴールデンアワー25%OFF" },
       { vi: "Thực đơn hơn 120 món Sushi, Sashimi, Ramen & BBQ", en: "Over 120 dishes of Sushi, Sashimi, Ramen & BBQ", jp: "寿司・刺身・ラーメン・BBQなど120品以上" },
     ],
-    accentBadge: { vi: "MIYA 1 • QUẬN 1", en: "MIYA 1 • DISTRICT 1", jp: "1号店・1区" },
+    accentBadge: { vi: "MIYA NGUYỄN TRÃI • QUẬN 1", en: "MIYA NGUYỄN TRÃI • DISTRICT 1", jp: "MIYA NGUYỄN TRÃI・1区" },
     signatureMenu: [
       {
         id: "m1-1",
@@ -165,9 +165,9 @@ export const RESTAURANTS: Restaurant[] = [
   {
     slug: "miya-2-huynh-man-dat",
     id: "miya-2-huynh-man-dat",
-    name: "Miya 2 — Huỳnh Mẫn Đạt",
-    kanji: "宮寿司 2号店",
-    shortName: "MIYA 2",
+    name: "Miya Huỳnh Mẫn Đạt",
+    kanji: "宮寿司 フインマンダット",
+    shortName: "MIYA HUỲNH MẪN ĐẠT",
     brandGroup: "miya",
     district: "binh-thanh",
     districtLabel: { vi: "Bình Thạnh", en: "Binh Thanh", jp: "ビンタイン区" },
@@ -182,14 +182,14 @@ export const RESTAURANTS: Restaurant[] = [
       jp: "寿司・刺身・蕎麦・焼肉BBQ",
     },
     summary: {
-      vi: "Tọa lạc tại 48A Huỳnh Mẫn Đạt (gần khu Phạm Viết Chánh), Miya 2 sở hữu không gian rộng thoáng, tinh tế — lý tưởng cho tiệc gia đình, gặp gỡ đồng nghiệp và những buổi tối thư thả.",
-      en: "Situated at 48A Huynh Man Dat near Pham Viet Chanh, Miya 2 offers a spacious, contemporary Japanese dining room ideal for family feasts, group gatherings, and relaxed dinners.",
-      jp: "ファンヴィエットチャン至近の48Aフインマンダット通りに位置する『Miya 2』。広々としたモダンな和空間で、ご家族連れからグループ宴会までゆったりとお過ごしいただけます。",
+      vi: "Tọa lạc tại 48A Huỳnh Mẫn Đạt (gần khu Phạm Viết Chánh), Miya Huỳnh Mẫn Đạt sở hữu không gian rộng thoáng, tinh tế — lý tưởng cho tiệc gia đình, gặp gỡ đồng nghiệp và những buổi tối thư thả.",
+      en: "Situated at 48A Huynh Man Dat near Pham Viet Chanh, Miya Huỳnh Mẫn Đạt offers a spacious, contemporary Japanese dining room ideal for family feasts, group gatherings, and relaxed dinners.",
+      jp: "ファンヴィエットチャン至近の48Aフインマンダット通りに位置する『Miya Huỳnh Mẫn Đạt』。広々としたモダンな和空間で、ご家族連れからグループ宴会までゆったりとお過ごしいただけます。",
     },
     story: {
-      vi: "Kế thừa toàn bộ tinh hoa thực đơn từ Miya 1 cùng diện mạo hiện đại, sang trọng hơn với tông đen – vàng ấm áp, Miya 2 (Huỳnh Mẫn Đạt) là điểm đến hàng đầu cho thực khách khu vực Bình Thạnh và Thảo Điền. Từ mâm sushi gỗ truyền thống, mì trà xanh Cha-Soba thanh mát đến các set lẩu – nướng thịnh soạn, mọi chi tiết đều được chăm chút trọn vẹn.",
-      en: "Carrying forward the beloved flavors of Miya 1 in a sleeker contemporary setting, Miya 2 on Huynh Man Dat is the go-to Japanese destination for Binh Thanh and Thao Dien diners. From wooden sushi tubs and chilled green-tea Cha-Soba to sizzling BBQ sets, every meal feels celebratory.",
-      jp: "1号店の味を受け継ぎつつ、洗練された空間へ進化した『Miya 2』。桶盛り寿司や爽やかな茶そば、豪華BBQセットまで、ビンタイン区・タオディエンエリアの皆様に愛される一軒です。",
+      vi: "Kế thừa toàn bộ tinh hoa thực đơn từ Miya Nguyễn Trãi cùng diện mạo hiện đại, sang trọng hơn với tông đen – vàng ấm áp, Miya Huỳnh Mẫn Đạt là điểm đến hàng đầu cho thực khách khu vực Bình Thạnh và Thảo Điền. Từ mâm sushi gỗ truyền thống, mì trà xanh Cha-Soba thanh mát đến các set lẩu – nướng thịnh soạn, mọi chi tiết đều được chăm chút trọn vẹn.",
+      en: "Carrying forward the beloved flavors of Miya Nguyễn Trãi in a sleeker contemporary setting, Miya Huỳnh Mẫn Đạt is the go-to Japanese destination for Binh Thanh and Thao Dien diners. From wooden sushi tubs and chilled green-tea Cha-Soba to sizzling BBQ sets, every meal feels celebratory.",
+      jp: "Miya Nguyễn Trãiの味を受け継ぎつつ、洗練された空間へ進化した『Miya Huỳnh Mẫn Đạt』。桶盛り寿司や爽やかな茶そば、豪華BBQセットまで、ビンタイン区・タオディエンエリアの皆様に愛される一軒です。",
     },
     address: "48A Huỳnh Mẫn Đạt, P. 19 (P. Thạnh Mỹ Tây), Q. Bình Thạnh, TP.HCM",
     phone: "0777 200 985",
@@ -245,7 +245,7 @@ export const RESTAURANTS: Restaurant[] = [
       { vi: "Vị trí thuận tiện gần khu Phạm Viết Chánh & Quận 1", en: "Steps from Pham Viet Chanh & District 1 bridge", jp: "ファンヴィエットチャン・1区からの好アクセス" },
       { vi: "Đầy đủ Sushi, Sashimi, Mì Cha-Soba, Lẩu & BBQ", en: "Complete Sushi, Sashimi, Cha-Soba, Hot Pot & BBQ", jp: "寿司・刺身・茶そば・鍋・BBQまで充実" },
     ],
-    accentBadge: { vi: "MIYA 2 • BÌNH THẠNH", en: "MIYA 2 • BINH THANH", jp: "2号店・ビンタイン" },
+    accentBadge: { vi: "MIYA HUỲNH MẪN ĐẠT • BÌNH THẠNH", en: "MIYA HUỲNH MẪN ĐẠT • BINH THANH", jp: "MIYA HUỲNH MẪN ĐẠT・ビンタイン" },
     signatureMenu: [
       {
         id: "m2-1",
@@ -634,7 +634,7 @@ export const CULINARY_HIGHLIGHTS = [
   {
     id: "sashimi-sushi",
     title: { vi: "SASHIMI & SUSHI", en: "SASHIMI & SUSHI", jp: "刺身・寿司" },
-    subtitle: { vi: "Rikyu • Miya 1 • Miya 2", en: "Rikyu • Miya 1 • Miya 2", jp: "RIKYU・Miya 1・Miya 2" },
+    subtitle: { vi: "Rikyu • Miya Nguyễn Trãi • Miya Huỳnh Mẫn Đạt", en: "Rikyu • Miya Nguyễn Trãi • Miya Huỳnh Mẫn Đạt", jp: "RIKYU・Miya Nguyễn Trãi・Miya Huỳnh Mẫn Đạt" },
     image: "/images/gallery/food-sushi-1.jpg",
     category: "sashimi",
   },
@@ -655,14 +655,14 @@ export const CULINARY_HIGHLIGHTS = [
   {
     id: "japanese-bbq",
     title: { vi: "JAPANESE BBQ", en: "JAPANESE BBQ", jp: "本格焼肉 BBQ" },
-    subtitle: { vi: "Miya 1 • Miya 2 • Rikyu", en: "Miya 1 • Miya 2 • Rikyu", jp: "Miya 1・Miya 2・RIKYU" },
+    subtitle: { vi: "Miya Nguyễn Trãi • Miya Huỳnh Mẫn Đạt • Rikyu", en: "Miya Nguyễn Trãi • Miya Huỳnh Mẫn Đạt • Rikyu", jp: "Miya Nguyễn Trãi・Miya Huỳnh Mẫn Đạt・RIKYU" },
     image: "/images/gallery/food-wagyu-1.jpg",
     category: "bbq",
   },
   {
     id: "ramen-soba",
     title: { vi: "RAMEN & SOBA", en: "RAMEN & SOBA", jp: "ラーメン・蕎麦" },
-    subtitle: { vi: "Miya 1 • Miya 2 • Rikyu", en: "Miya 1 • Miya 2 • Rikyu", jp: "Miya 1・Miya 2・RIKYU" },
+    subtitle: { vi: "Miya Nguyễn Trãi • Miya Huỳnh Mẫn Đạt • Rikyu", en: "Miya Nguyễn Trãi • Miya Huỳnh Mẫn Đạt • Rikyu", jp: "Miya Nguyễn Trãi・Miya Huỳnh Mẫn Đạt・RIKYU" },
     image: "/images/gallery/food-ramen-1.jpg",
     category: "noodles",
   },

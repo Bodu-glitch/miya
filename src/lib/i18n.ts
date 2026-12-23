@@ -15,8 +15,8 @@ export const SITE_COPY = {
     about: { vi: "GIỚI THIỆU", en: "ABOUT", jp: "私たちについて" },
     restaurants: { vi: "NHÀ HÀNG", en: "RESTAURANTS", jp: "店舗一覧" },
     menu: { vi: "THỰC ĐƠN", en: "MENU", jp: "お品書き" },
-    locations: { vi: "VỊ TRÍ NHÀ HÀNG", en: "LOCATIONS", jp: "店舗・アクセス" },
-    gallery: { vi: "KHÔNG GIAN QUÁN", en: "DINING SPACES", jp: "店舗空間" },
+    locations: { vi: "VỊ TRÍ", en: "LOCATIONS", jp: "アクセス" },
+    gallery: { vi: "KHÔNG GIAN", en: "SPACES", jp: "店舗空間" },
     membership: { vi: "THÀNH VIÊN", en: "MEMBERSHIP", jp: "会員・ポイント" },
   },
   hero: {
@@ -35,9 +35,9 @@ export const SITE_COPY = {
       jp: "サイゴンの中心で味わう、本格和食の真髄",
     },
     p1: {
-      vi: "Miya Group quy tụ 5 không gian ẩm thực mang 4 sắc thái riêng biệt tại Quận 1 và Bình Thạnh — từ nét tinh tế truyền thống của RIKYU & RIKYU Obanzai nơi phố Nhật Lê Thánh Tôn, phong vị Âu – Nhật lãng mạn của Barrio Wine & Dine, đến sự ấm cúng trọn vị tại Miya 1 Nguyễn Trãi và Miya 2 Huỳnh Mẫn Đạt.",
-      en: "Miya Group brings together 5 dining destinations across 4 distinct concepts in District 1 and Binh Thanh — from the authentic Japanese elegance of RIKYU & RIKYU Obanzai in Little Tokyo Le Thanh Ton, to the intimate Yoshoku wine bistro Barrio Wine & Dine, and the welcoming craft of Miya 1 & Miya 2.",
-      jp: "Miya Groupは、ホーチミン1区とビンタイン区に4つの個性・5つの店舗を展開。日本人街レタントン通りの本格和食『裏宮 RIKYU』と京都おばんざい『RIKYU Obanzai & OSAKE』、洋食ワインビストロ『Barrio』、そして『Miya 1』『Miya 2』で至福のひとときをお届けします。",
+      vi: "Miya Group quy tụ 5 không gian ẩm thực mang 4 sắc thái riêng biệt tại Quận 1 và Bình Thạnh — từ nét tinh tế truyền thống của RIKYU & RIKYU Obanzai nơi phố Nhật Lê Thánh Tôn, phong vị Âu – Nhật lãng mạn của Barrio Wine & Dine, đến sự ấm cúng trọn vị tại Miya Nguyễn Trãi và Miya Huỳnh Mẫn Đạt.",
+      en: "Miya Group brings together 5 dining destinations across 4 distinct concepts in District 1 and Binh Thanh — from the authentic Japanese elegance of RIKYU & RIKYU Obanzai in Little Tokyo Le Thanh Ton, to the intimate Yoshoku wine bistro Barrio Wine & Dine, and the welcoming craft of Miya Nguyễn Trãi & Miya Huỳnh Mẫn Đạt.",
+      jp: "Miya Groupは、ホーチミン1区とビンタイン区に4つの個性・5つの店舗を展開。日本人街レタントン通りの本格和食『裏宮 RIKYU』と京都おばんざい『RIKYU Obanzai & OSAKE』、洋食ワインビストロ『Barrio』、そして『Miya Nguyễn Trãi』『Miya Huỳnh Mẫn Đạt』で至福のひとときをお届けします。",
     },
     p2: {
       vi: "Mỗi món ăn là sự giao hòa giữa nguồn nguyên liệu tươi tuyển chọn mỗi ngày, kỹ nghệ chế biến chuẩn Nhật và tinh thần hiếu khách Omotenashi tận tâm.",

@@ -43,7 +43,7 @@ async function callGeminiWithKey(
   )}`;
 
   const prompt = [
-    "You are a professional hospitality translator for Miya Group, a luxury Japanese & Yoshoku restaurant group in Ho Chi Minh City (RIKYU, RIKYU Obanzai & OSAKE, Barrio Wine & Dine, Miya 1, Miya 2).",
+    "You are a professional hospitality translator for Miya Group, a luxury Japanese & Yoshoku restaurant group in Ho Chi Minh City (RIKYU, RIKYU Obanzai & OSAKE, Barrio Wine & Dine, Miya Nguyễn Trãi, Miya Huỳnh Mẫn Đạt).",
     `Translate the following Vietnamese loyalty ${body.context === "milestone" ? "milestone tier" : "voucher"} title and description into natural, refined English (en) and polite Japanese (jp).`,
     "Keep brand names (Miya Group, RIKYU, Barrio, Obanzai) and Japanese culinary terms (Sake, Wagyu, Omakase, Sashimi, Highball) natural and authentic. Keep VND currency amounts clear (e.g., 100,000 VND / 100,000ドン).",
     `Vietnamese title: ${JSON.stringify(body.title)}`,

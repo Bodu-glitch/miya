@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronDown, Award } from "lucide-react";
+import { Menu, X, ChevronDown, Award, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { SITE_COPY, t, type Locale } from "@/lib/i18n";
 import { RESTAURANTS } from "@/data/restaurants";
@@ -19,6 +19,7 @@ export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [venuesDropdownOpen, setVenuesDropdownOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -29,6 +30,15 @@ export function Navbar() {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
   }, [pathname]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 16);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -50,55 +60,52 @@ export function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 tex-black-marble border-b border-red-900/40 shadow-[0_6px_30px_rgba(0,0,0,0.65)]">
-      {/* Subtle decorative crimson plum/sakura branch on top-right */}
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none hidden xl:block absolute right-0 top-0 h-16 w-48 opacity-45"
-        viewBox="0 0 220 70"
-        fill="none"
-      >
-        <path
-          d="M220 12 C180 14, 150 26, 115 34 C92 39, 75 44, 52 40"
-          stroke="#7f1d1d"
-          strokeWidth="1.5"
-        />
-        <circle cx="176" cy="18" r="5" fill="#c41e2a" opacity="0.8" />
-        <circle cx="144" cy="28" r="4" fill="#e12635" opacity="0.7" />
-        <circle cx="116" cy="34" r="5.5" fill="#c41e2a" opacity="0.85" />
-        <circle cx="88" cy="40" r="3.5" fill="#fca5a5" opacity="0.65" />
-        <circle cx="198" cy="24" r="3" fill="#fecaca" opacity="0.6" />
-      </svg>
-
+    <header
+      className={`sticky top-0 z-50 bg-[#0a0a0c] transition-all duration-300 ${
+        scrolled
+          ? "shadow-[0_12px_40px_rgba(0,0,0,0.85)]"
+          : ""
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Brand Logo Crest */}
-          <Link href="/" className="flex items-center gap-3 group shrink-0">
-            <div className="relative flex items-center justify-center w-11 h-11 rounded-full border border-red-600/80 bg-black/70 shadow-[0_0_18px_rgba(196,30,42,0.35)] group-hover:border-red-500 transition-colors">
-              <span className="font-jp text-lg font-bold text-red-500 leading-none">
+        <div
+          className={`flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center gap-4 transition-all duration-300 ${
+            scrolled ? "h-16" : "h-[74px]"
+          }`}
+        >
+          {/* Left Block: Brand Logo Crest + Wordmark */}
+          <Link
+            href="/"
+            className="group shrink-0 justify-self-start flex items-center gap-3"
+          >
+            <div className="relative flex items-center justify-center w-10 h-10 rounded-full border border-[#c41e2a]/85 bg-black shadow-[0_0_16px_rgba(196,30,42,0.3)] group-hover:border-[#E5C687]/80 transition-colors shrink-0">
+              <span className="font-jp text-lg font-bold text-[#e12635] group-hover:text-[#E5C687] transition-colors leading-none">
                 宮
               </span>
-              <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#c41e2a] border border-black" />
             </div>
-            <div className="flex flex-col">
-              <span className="font-editorial text-xl sm:text-2xl font-semibold tracking-[0.22em] text-white leading-none group-hover:text-red-400 transition-colors">
-                MIYA GROUP
-              </span>
-              <span className="text-[10px] tracking-[0.28em] text-neutral-400 uppercase mt-1">
-                JAPANESE DINING • SAIGON
-              </span>
-            </div>
+            <span className="font-editorial text-lg sm:text-xl font-semibold tracking-[0.16em] text-[#f5f2ee] leading-none group-hover:text-[#E5C687] transition-colors whitespace-nowrap">
+              ĐỒNG TRANG GROUP
+            </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
+          {/* Center Block: Desktop Navigation */}
+          <nav className="hidden lg:flex items-center justify-center justify-self-center gap-5 xl:gap-8">
             <Link
               href="/about"
-              className={`text-xs tracking-[0.15em] font-medium transition-colors ${
-                isActive("/about") ? "text-red-400" : "text-neutral-200 hover:text-red-400"
+              className={`relative py-2 text-[11px] xl:text-xs tracking-[0.16em] font-medium transition-colors whitespace-nowrap group ${
+                isActive("/about")
+                  ? "text-[#f5f2ee]"
+                  : "text-neutral-300/85 hover:text-[#f5f2ee]"
               }`}
             >
-              {t(SITE_COPY.nav.about, locale)}
+              <span>{t(SITE_COPY.nav.about, locale)}</span>
+              <span
+                className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-gradient-to-r from-[#c41e2a] to-[#E5C687] transition-transform duration-300 origin-center ${
+                  isActive("/about")
+                    ? "scale-x-100"
+                    : "scale-x-0 group-hover:scale-x-100"
+                }`}
+              />
             </Link>
 
             {/* 5-Restaurant Dropdown */}
@@ -111,61 +118,78 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setVenuesDropdownOpen((v) => !v)}
-                className={`inline-flex items-center gap-1 text-xs tracking-[0.15em] font-medium transition-colors cursor-pointer py-2 ${
-                  isActive("/restaurants")
-                    ? "text-red-400"
-                    : "text-neutral-200 hover:text-red-400"
+                className={`relative inline-flex items-center gap-1.5 py-2 text-[11px] xl:text-xs tracking-[0.16em] font-medium transition-colors cursor-pointer whitespace-nowrap group ${
+                  isActive("/restaurants") || venuesDropdownOpen
+                    ? "text-[#f5f2ee]"
+                    : "text-neutral-300/85 hover:text-[#f5f2ee]"
                 }`}
               >
                 <span>{t(SITE_COPY.nav.restaurants, locale)}</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    venuesDropdownOpen ? "rotate-180 text-red-400" : ""
+                    venuesDropdownOpen
+                      ? "rotate-180 text-[#E5C687]"
+                      : "text-neutral-400 group-hover:text-[#E5C687]"
+                  }`}
+                />
+                <span
+                  className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-gradient-to-r from-[#c41e2a] to-[#E5C687] transition-transform duration-300 origin-center ${
+                    isActive("/restaurants") || venuesDropdownOpen
+                      ? "scale-x-100"
+                      : "scale-x-0 group-hover:scale-x-100"
                   }`}
                 />
               </button>
 
               {venuesDropdownOpen && (
-                <div className="absolute left-0 top-full pt-1 w-72 z-50">
-                  <div className="bg-[#111114]/98 backdrop-blur-md border border-red-900/50 rounded-sm shadow-2xl py-2">
+                <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2.5 w-80 z-50">
+                  <div className="bg-[#101014]/98 backdrop-blur-2xl border border-white/10 rounded-md shadow-[0_24px_60px_rgba(0,0,0,0.85)] overflow-hidden">
+                    <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#B08D57]/60 to-transparent" />
                     <Link
                       href="/restaurants"
-                      className="block px-4 py-2.5 text-[11px] font-semibold tracking-[0.18em] uppercase text-red-400 hover:bg-white/5 border-b border-white/10"
+                      className="flex items-center justify-between px-4 py-3 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#E5C687] hover:bg-white/[0.04] border-b border-white/[0.08] transition-colors group/all"
                     >
-                      {locale === "vi"
-                        ? "Tất cả 5 nhà hàng →"
-                        : locale === "en"
-                        ? "All 5 Restaurants →"
-                        : "全5店舗を見る →"}
+                      <span>
+                        {locale === "vi"
+                          ? "Tất cả 5 nhà hàng"
+                          : locale === "en"
+                          ? "All 5 Restaurants"
+                          : "全5店舗を見る"}
+                      </span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/all:translate-x-0.5" />
                     </Link>
-                    {RESTAURANTS.map((r) => (
-                      <Link
-                        key={r.slug}
-                        href={`/restaurants/${r.slug}`}
-                        className={`flex items-center gap-3 px-4 py-2.5 hover:bg-white/8 transition-colors ${
-                          pathname === `/restaurants/${r.slug}` ? "bg-red-950/50" : ""
-                        }`}
-                      >
-                        <img
-                          src={r.logo}
-                          alt={r.shortName}
-                          className="w-8 h-8 rounded-full object-cover border border-white/20 shrink-0"
-                        />
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-xs font-semibold text-white truncate">
-                              {r.shortName}
-                            </span>
-                            <span className="font-jp text-[10px] text-neutral-400 shrink-0">
-                              {r.kanji}
-                            </span>
+                    <div className="py-1.5">
+                      {RESTAURANTS.map((r) => (
+                        <Link
+                          key={r.slug}
+                          href={`/restaurants/${r.slug}`}
+                          className={`flex items-center gap-3 px-4 py-2.5 hover:bg-white/[0.05] transition-colors ${
+                            pathname === `/restaurants/${r.slug}`
+                              ? "bg-[#c41e2a]/15"
+                              : ""
+                          }`}
+                        >
+                          <img
+                            src={r.logo}
+                            alt={r.shortName}
+                            className="w-9 h-9 rounded-full object-cover border border-white/15 shrink-0"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-xs font-semibold text-[#f5f2ee] truncate">
+                                {r.shortName}
+                              </span>
+                              <span className="font-jp text-[10px] text-[#B08D57] shrink-0">
+                                {r.kanji}
+                              </span>
+                            </div>
+                            <div className="text-[11px] text-neutral-400 truncate mt-0.5">
+                              {t(r.districtLabel, locale)} • {t(r.cuisineLabel, locale)}
+                            </div>
                           </div>
-                          <div className="text-[10px] text-neutral-400 truncate">
-                            {t(r.districtLabel, locale)} • {t(r.cuisineLabel, locale)}
-                          </div>
-                        </div>
-                      </Link>
-                    ))}
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 </div>
               )}
@@ -175,107 +199,134 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-xs tracking-[0.15em] font-medium transition-colors ${
+                className={`relative py-2 text-[11px] xl:text-xs tracking-[0.16em] font-medium transition-colors whitespace-nowrap group ${
                   isActive(item.href)
-                    ? "text-red-400"
-                    : "text-neutral-200 hover:text-red-400"
+                    ? "text-[#f5f2ee]"
+                    : "text-neutral-300/85 hover:text-[#f5f2ee]"
                 }`}
               >
-                {item.label}
+                <span>{item.label}</span>
+                <span
+                  className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-gradient-to-r from-[#c41e2a] to-[#E5C687] transition-transform duration-300 origin-center ${
+                    isActive(item.href)
+                      ? "scale-x-100"
+                      : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                />
               </Link>
             ))}
+          </nav>
 
-            {/* Membership CTA Link */}
+          {/* Right Block: Primary CTA + Minimalist Language Switcher */}
+          <div className="hidden lg:flex items-center justify-self-end gap-4 shrink-0">
             <Link
               href="/membership"
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border text-xs tracking-[0.14em] font-semibold transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm border text-[11px] tracking-[0.14em] font-semibold transition-all duration-200 whitespace-nowrap ${
                 isActive("/membership")
-                  ? "bg-[#c41e2a] border-[#c41e2a] text-white"
-                  : "border-[#B08D57]/60 text-[#E5C687] hover:bg-[#c41e2a] hover:border-[#c41e2a] hover:text-white"
+                  ? "bg-[#B08D57] border-[#B08D57] text-[#0a0a0c]"
+                  : "border-[#B08D57]/55 bg-[#B08D57]/[0.06] text-[#E5C687] hover:bg-[#B08D57] hover:border-[#B08D57] hover:text-[#0a0a0c]"
               }`}
             >
               <Award className="w-3.5 h-3.5" />
               <span>{t(SITE_COPY.nav.membership, locale)}</span>
             </Link>
 
-            {/* Language Switcher */}
-            <div className="flex items-center border border-white/15 rounded-sm bg-black/50 p-0.5">
-              {LOCALES.map((item) => (
-                <button
-                  key={item.code}
-                  type="button"
-                  onClick={() => setLocale(item.code)}
-                  className={`px-2 py-1 text-[11px] font-semibold tracking-wider rounded-sm transition-colors cursor-pointer ${
-                    locale === item.code
-                      ? "bg-[#c41e2a] text-white"
-                      : "text-neutral-400 hover:text-white"
-                  }`}
-                >
-                  {item.label}
-                </button>
+            <span aria-hidden="true" className="h-4 w-px bg-white/15" />
+
+            {/* Minimalist Language Switcher */}
+            <div className="flex items-center gap-1.5">
+              {LOCALES.map((item, idx) => (
+                <React.Fragment key={item.code}>
+                  {idx > 0 && (
+                    <span className="text-[10px] text-white/20 select-none">/</span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setLocale(item.code)}
+                    className={`px-1 py-0.5 text-[11px] tracking-wider transition-colors cursor-pointer ${
+                      locale === item.code
+                        ? "text-[#f5f2ee] font-semibold"
+                        : "text-neutral-500 hover:text-neutral-200"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                </React.Fragment>
               ))}
             </div>
-          </nav>
+          </div>
 
           {/* Mobile Controls */}
-          <div className="flex lg:hidden items-center gap-2">
-            <div className="flex items-center border border-white/15 rounded-sm bg-black/50 p-0.5">
-              {LOCALES.map((item) => (
-                <button
-                  key={item.code}
-                  type="button"
-                  onClick={() => setLocale(item.code)}
-                  className={`px-1.5 py-1 text-[10px] font-semibold rounded-sm ${
-                    locale === item.code
-                      ? "bg-[#c41e2a] text-white"
-                      : "text-neutral-400"
-                  }`}
-                >
-                  {item.label}
-                </button>
+          <div className="flex lg:hidden items-center gap-3">
+            <div className="flex items-center gap-1">
+              {LOCALES.map((item, idx) => (
+                <React.Fragment key={item.code}>
+                  {idx > 0 && (
+                    <span className="text-[10px] text-white/20 select-none">/</span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setLocale(item.code)}
+                    className={`px-1 py-0.5 text-[11px] tracking-wider transition-colors ${
+                      locale === item.code
+                        ? "text-[#f5f2ee] font-semibold"
+                        : "text-neutral-500"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                </React.Fragment>
               ))}
             </div>
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Toggle Menu"
-              className="p-2 text-white hover:text-red-400 transition-colors"
+              className="p-2 text-neutral-200 hover:text-[#E5C687] transition-colors"
             >
-              {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
       </div>
 
+      {/* Subtle hairline bottom divider */}
+      <div className="h-[1px] w-full bg-gradient-to-r from-white/[0.04] via-[#B08D57]/35 to-white/[0.04]" />
+
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden tex-dark-slate border-t border-red-900/40 px-5 py-5 space-y-3 max-h-[80vh] overflow-y-auto">
+        <div className="lg:hidden bg-[#0c0c0f]/98 backdrop-blur-2xl border-b border-white/10 px-5 py-5 space-y-3 max-h-[82vh] overflow-y-auto shadow-2xl">
           <Link
             href="/about"
-            className={`block text-sm tracking-[0.15em] py-2 border-b border-white/10 ${
-              isActive("/about") ? "text-red-400 font-semibold" : "text-neutral-100"
+            className={`block text-xs tracking-[0.16em] py-2.5 border-b border-white/[0.08] ${
+              isActive("/about")
+                ? "text-[#E5C687] font-semibold"
+                : "text-neutral-200"
             }`}
           >
             {t(SITE_COPY.nav.about, locale)}
           </Link>
 
-          <div className="py-2 border-b border-white/10 space-y-2">
+          <div className="py-2.5 border-b border-white/[0.08] space-y-2.5">
             <Link
               href="/restaurants"
-              className={`block text-sm tracking-[0.15em] font-semibold ${
-                isActive("/restaurants") ? "text-red-400" : "text-neutral-100"
+              className={`block text-xs tracking-[0.16em] font-semibold ${
+                isActive("/restaurants") ? "text-[#E5C687]" : "text-neutral-200"
               }`}
             >
               {t(SITE_COPY.nav.restaurants, locale)}
             </Link>
-            <div className="pl-3 space-y-1.5">
+            <div className="pl-3 space-y-1.5 border-l border-white/10">
               {RESTAURANTS.map((r) => (
                 <Link
                   key={r.slug}
                   href={`/restaurants/${r.slug}`}
-                  className="block text-xs text-neutral-300 hover:text-red-400 py-1"
+                  className="block text-xs text-neutral-400 hover:text-[#E5C687] py-1 transition-colors"
                 >
-                  • {r.shortName} ({t(r.districtLabel, locale)})
+                  {r.shortName}{" "}
+                  <span className="text-neutral-500">
+                    ({t(r.districtLabel, locale)})
+                  </span>
                 </Link>
               ))}
             </div>
@@ -285,8 +336,10 @@ export function Navbar() {
             <Link
               key={item.href}
               href={item.href}
-              className={`block text-sm tracking-[0.15em] py-2 border-b border-white/10 ${
-                isActive(item.href) ? "text-red-400 font-semibold" : "text-neutral-100"
+              className={`block text-xs tracking-[0.16em] py-2.5 border-b border-white/[0.08] ${
+                isActive(item.href)
+                  ? "text-[#E5C687] font-semibold"
+                  : "text-neutral-200"
               }`}
             >
               {item.label}
@@ -295,7 +348,7 @@ export function Navbar() {
 
           <Link
             href="/membership"
-            className="flex items-center justify-center gap-2 w-full py-2.5 text-xs font-semibold tracking-[0.16em] uppercase bg-[#c41e2a] text-white rounded-sm mt-2"
+            className="flex items-center justify-center gap-2 w-full py-2.5 text-xs font-semibold tracking-[0.16em] uppercase bg-[#B08D57] text-[#0a0a0c] rounded-sm mt-3 hover:bg-[#E5C687] transition-colors"
           >
             <Award className="w-4 h-4" />
             <span>{t(SITE_COPY.nav.membership, locale)}</span>

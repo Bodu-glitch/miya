@@ -15,19 +15,19 @@ const beVietnamPro = Be_Vietnam_Pro({
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 const notoSerifJP = Noto_Serif_JP({
   variable: "--font-noto-serif-jp",
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
+  weight: ["300", "400", "600", "700"],
 });
 
 export const metadata: Metadata = {
   title: "Miya Group | Hệ Thống 5 Nhà Hàng Nhật Bản & Âu – Nhật Tại TP.HCM",
   description:
-    "Miya Group — RIKYU, RIKYU Obanzai & OSAKE, Barrio Wine & Dine, Miya 1 Nguyễn Trãi & Miya 2 Huỳnh Mẫn Đạt. Tinh hoa ẩm thực Nhật Bản & Yoshoku giữa lòng Sài Gòn.",
+    "Miya Group — RIKYU, RIKYU Obanzai & OSAKE, Barrio Wine & Dine, Miya Nguyễn Trãi & Miya Huỳnh Mẫn Đạt. Tinh hoa ẩm thực Nhật Bản & Yoshoku giữa lòng Sài Gòn.",
 };
 
 export default function RootLayout({

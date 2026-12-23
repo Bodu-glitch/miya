@@ -279,7 +279,7 @@ const BARRIO_PAGES: FlipbookPage[] = [
 ];
 
 /* ============================================================================
-   2. MIYA SUSHI (Shared by Miya 1 Nguyễn Trãi & Miya 2 Huỳnh Mẫn Đạt)
+   2. MIYA SUSHI (Shared by Miya Nguyễn Trãi & Miya Huỳnh Mẫn Đạt)
    ============================================================================ */
 const MIYA_PAGES: FlipbookPage[] = [
   {
@@ -746,7 +746,7 @@ export const RESTAURANT_FLIPBOOK_MENUS: Record<string, RestaurantFlipbookMenu> =
   },
   "miya-1-nguyen-trai": {
     restaurantSlug: "miya-1-nguyen-trai",
-    bookTitle: { vi: "Miya 1 — Thực Đơn", en: "Miya 1 — Grand Menu", jp: "宮寿司 1号店 お品書き" },
+    bookTitle: { vi: "Miya Nguyễn Trãi — Thực Đơn", en: "Miya Nguyễn Trãi — Grand Menu", jp: "Miya Nguyễn Trãi お品書き" },
     bookSubtitle: {
       vi: "150/43A Nguyễn Trãi, Q.1 • Sushi, Sashimi, Ramen & BBQ",
       en: "150/43A Nguyen Trai, D.1 • Sushi, Sashimi, Ramen & Japanese BBQ",
@@ -763,7 +763,7 @@ export const RESTAURANT_FLIPBOOK_MENUS: Record<string, RestaurantFlipbookMenu> =
   },
   "miya-2-huynh-man-dat": {
     restaurantSlug: "miya-2-huynh-man-dat",
-    bookTitle: { vi: "Miya 2 — Thực Đơn", en: "Miya 2 — Grand Menu", jp: "宮寿司 2号店 お品書き" },
+    bookTitle: { vi: "Miya Huỳnh Mẫn Đạt — Thực Đơn", en: "Miya Huỳnh Mẫn Đạt — Grand Menu", jp: "Miya Huỳnh Mẫn Đạt お品書き" },
     bookSubtitle: {
       vi: "48A Huỳnh Mẫn Đạt, Bình Thạnh • Sushi, Sashimi, Soba & BBQ",
       en: "48A Huynh Man Dat, Binh Thanh • Sushi, Sashimi, Soba & BBQ",

@@ -34,7 +34,7 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col">
-      {/* 1. HERO SLIDER (Clean Auto-Sliding Non-Distorted Banners) */}
+      {/* 1. HERO ZOOMSLIDER (Sakuri-Style Ken Burns Zoom-In & Crossfade) */}
       <HeroSlider />
 
       {/* 2. HỆ THỐNG 5 NHÀ HÀNG — Interactive 2-Column Showcase over Light Stone */}
@@ -48,9 +48,9 @@ export default function HomePage() {
               <span className="w-6 h-[2px] bg-[#c41e2a]" />
               <span>{t(SHOWCASE_COPY.eyebrow, locale)}</span>
             </div>
-            <h1 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[0.08em] text-neutral-900 uppercase mt-3 leading-snug">
+            <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[0.08em] text-neutral-900 uppercase mt-3 leading-snug">
               {t(SHOWCASE_COPY.title, locale)}
-            </h1>
+            </h2>
             <div className="w-16 h-0.5 bg-[#c41e2a] mt-5" />
           </div>
 
